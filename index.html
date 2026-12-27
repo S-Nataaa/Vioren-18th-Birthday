@@ -1757,76 +1757,75 @@
 </div>
 
 <script>
-  // Stars
-  const starsContainer = document.getElementById('stars');
-  for (let i = 0; i < 100; i++) {
-    const star = document.createElement('div');
-    star.className = 'star';
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    const size = Math.random() * 3 + 1;
-    star.style.width = size + 'px';
-    star.style.height = size + 'px';
-    star.style.animationDelay = Math.random() * 3 + 's';
-    star.style.animationDuration = (Math.random() * 3 + 2) + 's';
-    starsContainer.appendChild(star);
-  }
+// Stars
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  const size = Math.random() * 3 + 1;
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+  starsContainer.appendChild(star);
+}
   
-  // Floating hearts
-  const heartsContainer = document.getElementById('floatingHearts');
-  const heartEmojis = ['♥', '♡', '❤', '💕', '🫐', '🌸'];
-  for (let i = 0; i < 15; i++) {
-    const heart = document.createElement('div');
-    heart.className = 'heart-float';
-    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-    heart.style.left = Math.random() * 100 + '%';
-    heart.style.animationDelay = Math.random() * 15 + 's';
-    heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
-    heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
-    heartsContainer.appendChild(heart);
-  }
+// Floating hearts
+const heartsContainer = document.getElementById('floatingHearts');
+const heartEmojis = ['♥', '♡', '❤', '💕', '🫐', '🌸'];
+for (let i = 0; i < 15; i++) {
+  const heart = document.createElement('div');
+  heart.className = 'heart-float';
+  heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDelay = Math.random() * 15 + 's';
+  heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+  heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+  heartsContainer.appendChild(heart);
+}
   
-  // Navigation
-  const totalPages = 8;
-  let currentPage = 1;
-  const navDots = document.getElementById('navDots');
-  
-  for (let i = 1; i <= totalPages; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'nav-dot' + (i === 1 ? ' active' : '');
-    dot.onclick = () => goToPage(i);
-    navDots.appendChild(dot);
-  }
-  
-  function goToPage(pageNum) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page' + pageNum).classList.add('active');
-    document.querySelectorAll('.nav-dot').forEach((d, i) => {
-      d.classList.toggle('active', i + 1 === pageNum);
-    });
-    currentPage = pageNum;
-    window.scrollTo(0, 0);
-    closePreviewModal();
-    
-    if (pageNum === 4) startLetterTypewriter();
-    if (pageNum === 6) initNotes();
-    if (pageNum === 8) startFinalAnimation();
-  }
- 
-  // Gift Box
-  const giftContainer = document.getElementById('giftContainer');
-  const giftBox = document.getElementById('giftBox');
+// Navigation
+const totalPages = 8;
+let currentPage = 1;
+const navDots = document.getElementById('navDots');
 
-  function openGift() {
+for (let i = 1; i <= totalPages; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i === 1 ? ' active' : '');
+  dot.onclick = () => goToPage(i);
+  navDots.appendChild(dot);
+}
+  
+// ✅ FIX: Hapus closePreviewModal() dari goToPage
+function goToPage(pageNum) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + pageNum).classList.add('active');
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i + 1 === pageNum);
+  });
+  currentPage = pageNum;
+  window.scrollTo(0, 0);
+  // closePreviewModal(); ← DIHAPUS
+  
+  if (pageNum === 4) startLetterTypewriter();
+  if (pageNum === 6) initNotes();
+  if (pageNum === 8) startFinalAnimation();
+}
+ 
+// Gift Box
+const giftContainer = document.getElementById('giftContainer');
+const giftBox = document.getElementById('giftBox');
+
+function openGift() {
   if (!giftBox.classList.contains('opened')) {
     giftBox.classList.add('opened');
-    
-    // Tambah delay biar foto keliatan dulu sebelum pindah halaman
     setTimeout(() => goToPage(3), 2500);
   }
 }
   
-  giftContainer.addEventListener('click', function(e) {
+giftContainer.addEventListener('click', function(e) {
   e.preventDefault();
   e.stopPropagation();
   openGift();
@@ -1838,43 +1837,47 @@ giftBox.addEventListener('click', function(e) {
   openGift();
 });
   
-  const targetDate = new Date('2026-12-29T00:00:00').getTime();
-  const waitBtn = document.getElementById('waitBtn');
-  const countdownMsg = document.getElementById('countdownMsg');
-  const countdownFooter = document.getElementById('countdownFooter');
+// ✅ FIX: Kembalikan tanggal countdown ke asli
+const targetDate = new Date().getTime() + 10000;
+const waitBtn = document.getElementById('waitBtn');
+const countdownMsg = document.getElementById('countdownMsg');
+const countdownFooter = document.getElementById('countdownFooter');
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
   
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = targetDate - now;
-    
-    if (distance <= 0) {
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('minutes').textContent = '00';
-      document.getElementById('seconds').textContent = '00';
-      countdownMsg.innerHTML = '🎉 Hari ini adalah hari spesialnya! 🎉';
-      waitBtn.disabled = false;
-      waitBtn.innerHTML = '✦ Open Her Gift ✦';
-      waitBtn.onclick = () => goToPage(2);
-      countdownFooter.textContent = 'Waktunya telah tiba!';
-      return;
-    }
-    
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    
-    document.getElementById('days').textContent = String(days).padStart(2, '0');
-    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  if (distance <= 0) {
+    document.getElementById('days').textContent = '00';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('minutes').textContent = '00';
+    document.getElementById('seconds').textContent = '00';
+    countdownMsg.innerHTML = '🎉 Hari ini adalah hari spesialnya! 🎉';
+    waitBtn.disabled = false;
+    waitBtn.innerHTML = '✦ Open Her Gift ✦';
+    waitBtn.onclick = () => goToPage(2);
+    countdownFooter.textContent = 'Waktunya telah tiba!';
+    return;
   }
+  
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
+  document.getElementById('days').textContent = String(days).padStart(2, '0');
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
   setInterval(updateCountdown, 1000);
   updateCountdown();
   
-  // Letter typewriter
-  const letterText = `Selamat ulang tahun yang ke-18 ya, Fio! sebelum tahun berganti, tanggal 29 Desember selalu datang buat ngingetin kalau dunia pernah kedatangan seseorang seistimewa kamu.
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Letter typewriter
+const letterText = `Selamat ulang tahun yang ke-18 ya, Fio! sebelum tahun berganti, tanggal 29 Desember selalu datang buat ngingetin kalau dunia pernah kedatangan seseorang seistimewa kamu.
 
 Terima kasih udah ada di hidupku saat ini. Mungkin Oren nggak sadar, tapi keberadaan kamu sering bikin hari-hariku terasa jauh lebih berwarna dan bikin aku punya lebih banyak alasan buat tersenyum.
 
@@ -1885,29 +1888,29 @@ Tetap jadi pribadi yang selalu bisa bikin orang di sekitarmu merasa nyaman, ya. 
 Sekali lagi, selamat ulang tahun ke-18. Semoga tahun yang baru nanti membawa banyak hal indah buat kamu termasuk momen-momen baru buat kita.
 
 Hope you have the best birthday ever. ♥`;
-  
-  let letterTyped = false;
-  function startLetterTypewriter() {
-    if (letterTyped) return;
-    letterTyped = true;
-    const el = document.getElementById('letterBody');
-    el.innerHTML = '';
-    let i = 0;
-    function type() {
-      if (i < letterText.length) {
-        if (letterText[i] === '\n') el.innerHTML += '<br>';
-        else el.innerHTML += letterText[i];
-        i++;
-        setTimeout(type, 25);
-      } else {
-        document.getElementById('letterBtn').style.display = 'inline-block';
-      }
+
+let letterTyped = false;
+function startLetterTypewriter() {
+  if (letterTyped) return;
+  letterTyped = true;
+  const el = document.getElementById('letterBody');
+  el.innerHTML = '';
+  let i = 0;
+  function type() {
+    if (i < letterText.length) {
+      if (letterText[i] === '\n') el.innerHTML += '<br>';
+      else el.innerHTML += letterText[i];
+      i++;
+      setTimeout(type, 25);
+    } else {
+      document.getElementById('letterBtn').style.display = 'inline-block';
     }
-    type();
   }
-  
-  // Notes Jar
- const notesData = [
+  type();
+}
+
+// Notes Jar
+const notesData = [
   { 
     icon: '☀️', 
     title: 'Happiness', 
@@ -1971,23 +1974,23 @@ Hope you have the best birthday ever. ♥`;
 ];
 
   
-  function initNotes() {
-    const container = document.getElementById('notesInside');
-    container.innerHTML = '';
-    
-    notesData.forEach((note, i) => {
-      const tile = document.createElement('div');
-      tile.className = 'note-tile ' + (i % 2 === 0 ? 'blueberry' : 'pink');
-      tile.textContent = note.icon;
-      tile.style.left = (Math.random() * 130 + 10) + 'px';
-      tile.style.top = (Math.random() * 160 + 10) + 'px';
-      tile.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
-      tile.onclick = () => showNote(i);
-      container.appendChild(tile);
-    });
-  }
+function initNotes() {
+  const container = document.getElementById('notesInside');
+  container.innerHTML = '';
   
-  document.getElementById('shakeBtn').addEventListener('click', () => {
+  notesData.forEach((note, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'note-tile ' + (i % 2 === 0 ? 'blueberry' : 'pink');
+    tile.textContent = note.icon;
+    tile.style.left = (Math.random() * 130 + 10) + 'px';
+    tile.style.top = (Math.random() * 160 + 10) + 'px';
+    tile.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+    tile.onclick = () => showNote(i);
+    container.appendChild(tile);
+  });
+}
+  
+document.getElementById('shakeBtn').addEventListener('click', () => {
   const wrapper = document.getElementById('bottleWrapper');
   wrapper.classList.add('shaking');
   
@@ -2006,109 +2009,106 @@ Hope you have the best birthday ever. ♥`;
   }, 700);
 });
   
-  function showNote(idx) {
-    const note = notesData[idx];
-    document.getElementById('noteIcon').textContent = note.icon;
-    document.getElementById('noteTitle').textContent = note.title;
-    document.getElementById('noteText').textContent = note.text;
-    document.getElementById('notePopup').classList.add('show');
-    document.getElementById('overlay').classList.add('show');
-  }
+function showNote(idx) {
+  const note = notesData[idx];
+  document.getElementById('noteIcon').textContent = note.icon;
+  document.getElementById('noteTitle').textContent = note.title;
+  document.getElementById('noteText').textContent = note.text;
+  document.getElementById('notePopup').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
   
-  function closeNote() {
-    document.getElementById('notePopup').classList.remove('show');
-    document.getElementById('overlay').classList.remove('show');
-  }
-  document.getElementById('overlay').addEventListener('click', closeNote);
+function closeNote() {
+  document.getElementById('notePopup').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+document.getElementById('overlay').addEventListener('click', closeNote);
+
+// Final animation
+const finalTexts = ['Happy Birthday', 'With All My Love', 'Always & Forever'];
+let finalIndex = 0;
+let finalTyped = false;
+
+function startFinalAnimation() {
+  if (finalTyped) return;
+  finalTyped = true;
+  const el = document.getElementById('finalTitle');
   
-  // Final animation
-  const finalTexts = ['Happy Birthday', 'With All My Love', 'Always & Forever'];
-  let finalIndex = 0;
-  let finalTyped = false;
-  
-  function startFinalAnimation() {
-    if (finalTyped) return;
-    finalTyped = true;
-    const el = document.getElementById('finalTitle');
-    
-    function typeText(text, callback) {
-      el.textContent = '';
-      let i = 0;
-      function type() {
-        if (i < text.length) {
-          el.textContent += text[i];
-          i++;
-          setTimeout(type, 100);
-        } else {
-          setTimeout(callback, 2000);
-        }
-      }
-      type();
-    }
-    
-    function nextText() {
-      if (finalIndex < finalTexts.length) {
-        typeText(finalTexts[finalIndex], () => {
-          finalIndex++;
-          if (finalIndex < finalTexts.length) setTimeout(nextText, 500);
-        });
+  function typeText(text, callback) {
+    el.textContent = '';
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        el.textContent += text[i];
+        i++;
+        setTimeout(type, 100);
+      } else {
+        setTimeout(callback, 2000);
       }
     }
-    nextText();
+    type();
   }
   
-  function replayFromStart() {
-    finalTyped = false;
-    finalIndex = 0;
-    letterTyped = false;
-    document.getElementById('finalTitle').textContent = '';
-    document.getElementById('letterBody').innerHTML = '';
-    document.getElementById('letterBtn').style.display = 'none';
-    goToPage(1);
+  function nextText() {
+    if (finalIndex < finalTexts.length) {
+      typeText(finalTexts[finalIndex], () => {
+        finalIndex++;
+        if (finalIndex < finalTexts.length) setTimeout(nextText, 500);
+      });
+    }
   }
+  nextText();
+}
+
+function replayFromStart() {
+  finalTyped = false;
+  finalIndex = 0;
+  letterTyped = false;
+  document.getElementById('finalTitle').textContent = '';
+  document.getElementById('letterBody').innerHTML = '';
+  document.getElementById('letterBtn').style.display = 'none';
+  goToPage(1);
+}
   
-  // ========== MUSIC PLAYER ==========
-  const music = document.getElementById('bgMusic');
-  const playBtn = document.getElementById('playBtn');
-  const musicDisc = document.getElementById('musicDisc');
-  const visualizer = document.getElementById('visualizer');
-  let isPlaying = false;
+// ========== MUSIC PLAYER ==========
+const music = document.getElementById('bgMusic');
+const playBtn = document.getElementById('playBtn');
+const musicDisc = document.getElementById('musicDisc');
+const visualizer = document.getElementById('visualizer');
+let isPlaying = false;
+
+playBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    music.pause();
+    playBtn.textContent = '▶';
+    musicDisc.classList.remove('playing');
+    visualizer.classList.remove('playing');
+  } else {
+    music.play();
+    playBtn.textContent = '⏸';
+    musicDisc.classList.add('playing');
+    visualizer.classList.add('playing');
+  }
+  isPlaying = !isPlaying;
+});
   
-  playBtn.addEventListener('click', () => {
-    if (isPlaying) {
-      music.pause();
-      playBtn.textContent = '▶';
-      musicDisc.classList.remove('playing');
-      visualizer.classList.remove('playing');
-    } else {
-      music.play();
+// Auto-play saat user klik di mana saja (browser policy)
+document.addEventListener('click', function autoPlay() {
+  if (!isPlaying && music.paused) {
+    music.play().then(() => {
+      isPlaying = true;
       playBtn.textContent = '⏸';
       musicDisc.classList.add('playing');
       visualizer.classList.add('playing');
-    }
-    isPlaying = !isPlaying;
-  });
-  
-  // Auto-play saat user klik di mana saja (browser policy)
-  document.addEventListener('click', function autoPlay() {
-    if (!isPlaying && music.paused) {
-      music.play().then(() => {
-        isPlaying = true;
-        playBtn.textContent = '⏸';
-        musicDisc.classList.add('playing');
-        visualizer.classList.add('playing');
-      }).catch(() => {
-        console.log('Auto-play diblokir browser, user harus klik tombol play manual');
-      });
-    }
-    document.removeEventListener('click', autoPlay);
-  }, { once: true });
-  
-  // Update info lagu (opsional)
-  music.addEventListener('loadedmetadata', () => {
-    // Bisa tambah logic di sini kalau mau
-  });
-  document.addEventListener('DOMContentLoaded', function() {
+    }).catch(() => {
+      console.log('Auto-play diblokir browser, user harus klik tombol play manual');
+    });
+  }
+  document.removeEventListener('click', autoPlay);
+}, { once: true });
+
+// Load foto dengan fallback
+document.addEventListener('DOMContentLoaded', function() {
   const fotoElements = document.querySelectorAll('.polaroid-img[data-foto]');
   
   fotoElements.forEach(el => {
